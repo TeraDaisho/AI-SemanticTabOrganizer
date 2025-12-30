@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Tab Organizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Tab Organizer</h1>
+            <button id="refresh-btn" class="icon-btn" title="Refresh Analysis">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 4v6h-6"></path>
+                    <path d="M1 20v-6h6"></path>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+            </button>
+        </header>
+
+        <div id="ai-status" class="status-box hidden">
+            <span class="spinner"></span>
+            <span id="status-text">Analyzing context...</span>
+        </div>
+
+        <div id="active-context">
+            <h2>Current Context</h2>
+            <div class="current-tab-card">
+                <div class="tab-icon" id="current-icon"></div>
+                <div class="tab-info">
+                    <div class="tab-title" id="current-title">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Recommended Tabs</h2>
+            <button id="clear-all" class="text-btn">Clear All</button>
+        </div>
+
+        <div id="recommendations-list" class="tab-list">
+            <!-- Items will be injected here -->
+            <div class="empty-state">No closed tabs found.</div>
+        </div>
+    </div>
+
+    <script src="lib/storage-utils.js"></script>
+    <script src="sidepanel.js"></script>
+</body>
+
+</html>
